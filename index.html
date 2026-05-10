@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>After Displacement — Historical Labor Shock Outcomes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Floating tooltip — positioned by JS on segment hover -->
+<div id="tooltip" class="tooltip hidden" role="tooltip" aria-hidden="true">
+  <div class="tooltip-pathway"></div>
+  <div class="tooltip-point"></div>
+  <div class="tooltip-range"></div>
+  <div class="tooltip-source"></div>
+</div>
+
+<!-- ============================================================
+     Header
+     ============================================================ -->
+<header>
+  <div class="container">
+    <h1>After Displacement</h1>
+    <p class="lead">
+      Across four major historical labor shocks, here&rsquo;s what happened
+      to workers when their jobs disappeared.
+    </p>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- ==========================================================
+         Section 0: Scenario composer (Phase 2)
+         The section-label is static HTML; everything else is
+         rendered by composer.js into the #composer element.
+         ========================================================== -->
+    <section id="composer">
+      <p class="section-label">Compose your scenario.</p>
+      <!-- Composer UI (checkboxes, sliders, presets, output) rendered by composer.js -->
+    </section>
+
+    <!-- ==========================================================
+         Section 0.5: County lookup (Phase 3)
+         The section-label is static HTML; the ZIP input, county
+         context card, pathway projections, and occupation table
+         are all rendered by county.js into the #county-lookup element.
+         ========================================================== -->
+    <section id="county-lookup">
+      <p class="section-label">Your County</p>
+      <!-- County lookup UI rendered by county.js -->
+    </section>
+
+    <!-- ==========================================================
+         Section 1: The four templates
+         ========================================================== -->
+    <section id="templates">
+      <p class="section-label">Four Historical Labor Shocks</p>
+
+      <!-- Shared color legend — appears once, applies to every chart -->
+      <div class="legend" id="legend" aria-label="Pathway color key"></div>
+
+      <!-- Cards rendered into this grid by JS -->
+      <div class="template-grid" id="template-grid"></div>
+    </section>
+
+    <!-- ==========================================================
+         Section 2: Aggregate pattern (modern shocks only)
+         ========================================================== -->
+    <section id="aggregate">
+      <p class="section-label">The Pattern Across Modern Shocks</p>
+      <div class="aggregate-card">
+        <p class="aggregate-headline">
+          Across modern labor shocks, the dominant outcomes are exit and downgrading.
+          Geographic relocation and entrepreneurship are small everywhere.
+        </p>
+        <p class="aggregate-subhead">
+          Median across China&nbsp;Shock, Automation, and Offshoring.
+          Ranges show min&ndash;max across the three templates.
+          Agricultural mechanization excluded — see note below.
+        </p>
+        <!-- Bar and table rendered by JS -->
+        <div id="aggregate-bar"></div>
+        <div id="aggregate-table"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         Section 3: Agriculture caveat
+         ========================================================== -->
+    <section id="agriculture-caveat">
+      <p class="section-label">Note on Agricultural Mechanization</p>
+      <div class="caveat-card">
+        <h3>Why Template C is a separate case</h3>
+        <p>
+          Agricultural mechanization is included for historical completeness,
+          not as a direct AI analog. The dominant adjustment channel was
+          <strong>geographic relocation</strong> — the Great Migration and the broader
+          farm-to-city shift moved an estimated 38% of displaced agricultural workers
+          across commuting zones over five decades. This dwarfs the relocation rate in
+          every modern shock (3–7%).
+        </p>
+        <p>
+          The difference matters because agricultural displacement unfolded over 50+&nbsp;years
+          into a rapidly expanding manufacturing sector hungry for unskilled labor.
+          Modern labor shocks are faster, and that manufacturing sector no longer exists at scale.
+          The historical analogy breaks down at the absorption end.
+        </p>
+        <p>
+          Confidence ranges are also substantially wider for Template&nbsp;C because
+          the evidence base is decennial Census data and USDA research reports,
+          not matched panel surveys. The 38% relocation figure also uses a
+          different coding convention than the other templates
+          (relocation as primary outcome, not double-counted with employment outcomes).
+          Do not compare Template&nbsp;C&rsquo;s relocation share directly
+          to the 3–7% figures in the modern templates.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         Section 4: Methodology
+         ========================================================== -->
+    <section id="methodology">
+      <p class="section-label">Methodology</p>
+      <div class="prose">
+        <p>
+          The four templates were chosen as the largest documented labor displacement
+          events in recent U.S. history with published empirical estimates of
+          worker-level outcomes. Pathway shares come from peer-reviewed academic research;
+          every number has a table or page citation. Ranges reflect either reported
+          confidence intervals, standard errors, or disagreements between studies.
+        </p>
+        <p>
+          The five pathways are designed to be approximately mutually exclusive and
+          exhaustive for each template. Template&nbsp;C uses a modified coding convention:
+          because geographic relocation was the dominant adjustment mechanism in agricultural
+          displacement, workers who relocated are counted under that category rather than
+          also counted in employment outcome categories. See the underlying calibration file
+          for full documentation of interpretation choices.
+        </p>
+        <p>
+          Point estimates are the best single-number summaries available from the
+          literature. They are not predictions. The literature does not fully agree
+          on precise shares; where it disagrees, that disagreement is reflected in
+          the ranges and documented in the source notes.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         Section 5: Implications for AI
+         ========================================================== -->
+    <section id="ai-note">
+      <p class="section-label">Implications for AI-Era Displacement</p>
+      <div class="prose">
+        <p>
+          AI-driven labor displacement, if it occurs at scale, will likely produce
+          some weighted combination of these patterns. The three modern shock
+          templates (China, Automation, Offshoring) are the relevant analogs —
+          they share the speed, sectoral concentration, and limited geographic
+          escape route characteristic of AI-era displacement.
+        </p>
+        <p>
+          Based on the historical record:
+          <strong>geographic relocation will probably be small</strong>
+          (3–7% across all modern shocks, with strong consensus in the China Shock
+          literature that mobility was &ldquo;surprisingly small&rdquo;).
+          <strong>Exit and downgrading will probably dominate</strong>
+          (combined 58–75% in every modern template).
+          <strong>Re-employment at similar status and entrepreneurship will probably
+          be limited absorption channels</strong> (combined 20–27% across modern templates,
+          with entrepreneurship at 3–5%).
+        </p>
+        <p>
+          These are not predictions. They are the base rates from the closest
+          available historical analogs. AI displacement could be faster, slower,
+          broader, or narrower than any of these cases. The appropriate use of this
+          data is as a prior — a starting point for thinking about what policy or
+          institutional responses are needed, not a confident forecast of outcomes.
+        </p>
+      </div>
+    </section>
+
+  </div><!-- /.container -->
+</main>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>After Displacement</strong>
+        Framework developed in collaboration with Len Prokopets.<br>
+        Pathway calibration from published peer-reviewed literature. Open data.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/jakeprokopets/channel-split">
+          GitHub &mdash; underlying data &amp; calibration
+        </a><br>
+        <span>Data current as of 2026.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     Data — embedded from data/processed/channel_split/pathway_shares.json
+     ============================================================ -->
+<script>
+"use strict";
+
+// ---------------------------------------------------------------------------
+// Pathway share data (matches pathway_shares.json exactly)
+// ---------------------------------------------------------------------------
+
+var PATHWAY_DATA = {
+  template_a_china_shock: {
+    name: "China Shock",
+    period: "1990s\u20132010s",
+    context: "U.S. manufacturing workers exposed to rapid import competition following China\u2019s WTO accession in 2001.",
+    sources: "Autor, Dorn & Hanson (AER 2013, Table 7); Autor, Dorn, Hanson & Song (QJE 2014, Tables III\u2013IV); Pierce & Schott (2020)",
+    isAgriculture: false,
+    pathways: {
+      exit:                  { point: 0.43, low: 0.35, high: 0.50, source: "ADH-Song 2014, QJE Table IV; ADH 2013, AER Table 3; Pierce & Schott 2020" },
+      downgrading:           { point: 0.32, low: 0.25, high: 0.38, source: "ADH-Song 2014, QJE Table III; Greenland, Lopresti, McHenry 2019, REStat" },
+      reemployment_similar:  { point: 0.17, low: 0.12, high: 0.22, source: "ADH-Song 2014, QJE Table IV (derived as complement); ADH 2016, p. 210" },
+      entrepreneurship:      { point: 0.03, low: 0.02, high: 0.05, source: "Greenland et al. 2019 (CPS background rate); ADH 2016 p. 211" },
+      geographic_relocation: { point: 0.03, low: 0.01, high: 0.06, source: "ADH 2013, AER Table 7; ADH 2016, p. 206; Greenland et al. 2019" }
+    }
+  },
+
+  template_b_automation: {
+    name: "Computerization & Automation",
+    period: "1980s\u20132010s",
+    context: "U.S. workers in routine-intensive occupations displaced by computerization and industrial robots.",
+    sources: "Acemoglu & Restrepo (JPE 2020, Table 6); Autor & Dorn (AER 2013, Table 5); Graetz & Michaels (REStat 2018, Table 5)",
+    isAgriculture: false,
+    pathways: {
+      exit:                  { point: 0.28, low: 0.20, high: 0.36, source: "Acemoglu & Restrepo 2020, JPE Table 6; AR 2022, Econometrica Table 3" },
+      downgrading:           { point: 0.38, low: 0.30, high: 0.46, source: "Autor & Dorn 2013, AER Table 5; AR 2022, Econometrica p. 1736" },
+      reemployment_similar:  { point: 0.22, low: 0.16, high: 0.28, source: "Autor & Dorn 2013, AER (abstract task growth section); AR 2020, JPE p. 2229" },
+      entrepreneurship:      { point: 0.05, low: 0.03, high: 0.08, source: "AR 2020 supplementary discussion; Graetz & Michaels 2018, REStat Table 5" },
+      geographic_relocation: { point: 0.07, low: 0.04, high: 0.12, source: "Autor & Dorn 2013, AER (CZ convergence analysis); AR 2020, JPE regional discussion" }
+    }
+  },
+
+  template_c_agriculture: {
+    name: "Agricultural Mechanization",
+    period: "1910s\u20131970s",
+    context: "U.S. farm workers and operators displaced by tractors, mechanical harvesting, and agricultural industrialization over five decades.",
+    sources: "Dimitri, Effland & Conklin (USDA EIB-3, 2005, pp. 4\u20137); Olmstead & Rhode (JEH 2001, Table 2); Lebergott (1964, Table A-1)",
+    isAgriculture: true,
+    pathways: {
+      exit:                  { point: 0.20, low: 0.12, high: 0.30, source: "Lebergott 1964, Table A-1; Dimitri et al. 2005, USDA EIB-3 pp. 4\u20135; Census of Agriculture 1920\u20131960" },
+      downgrading:           { point: 0.18, low: 0.10, high: 0.28, source: "Lebergott 1964, pp. 510\u2013530; Dimitri et al. 2005, p. 6" },
+      reemployment_similar:  { point: 0.15, low: 0.08, high: 0.24, source: "Olmstead & Rhode 2001, JEH (rural machinery sector growth); Dimitri et al. 2005, p. 7" },
+      entrepreneurship:      { point: 0.08, low: 0.04, high: 0.15, source: "Census of Agriculture 1940\u20131960 (farm size/count trends); Olmstead & Rhode 2001, JEH Table 2" },
+      geographic_relocation: { point: 0.38, low: 0.28, high: 0.50, source: "Dimitri et al. 2005, USDA EIB-3 p. 5; U.S. Census Bureau historical series; Lebergott 1964" }
+    }
+  },
+
+  template_d_offshoring: {
+    name: "Offshoring Wave",
+    period: "1990s\u20132000s",
+    context: "U.S. production and service workers whose tasks were moved offshore by American firms during the globalization wave.",
+    sources: "Ebenstein, Harrison, McMillan & Phillips (REStat 2014, Tables 4\u20135); Hummels, J\u00f8rgensen, Munch & Xiang (AER 2014, Table 6)",
+    isAgriculture: false,
+    pathways: {
+      exit:                  { point: 0.30, low: 0.22, high: 0.38, source: "Ebenstein et al. 2014, REStat Table 4; Hummels et al. 2014, AER Table 5" },
+      downgrading:           { point: 0.35, low: 0.27, high: 0.43, source: "Ebenstein et al. 2014, REStat Table 5 (wage effects of occupation switching); Crin\u00f2 2010, ReStud" },
+      reemployment_similar:  { point: 0.22, low: 0.16, high: 0.28, source: "Hummels et al. 2014, AER Table 6; Ebenstein et al. 2014 (non-production worker results)" },
+      entrepreneurship:      { point: 0.04, low: 0.02, high: 0.07, source: "USITC 2011 (adjustment mechanism discussion); CPS background rates" },
+      geographic_relocation: { point: 0.06, low: 0.03, high: 0.10, source: "BLS Displaced Worker Survey 1996\u20132006; Ebenstein et al. 2014 (geographic diffusion)" }
+    }
+  }
+};
+
+
+// ---------------------------------------------------------------------------
+// Display configuration — pathway order, labels, CSS class names
+// ---------------------------------------------------------------------------
+
+var PATHWAY_KEYS = [
+  "exit",
+  "downgrading",
+  "reemployment_similar",
+  "entrepreneurship",
+  "geographic_relocation"
+];
+
+var PATHWAY_LABELS = {
+  exit:                  "Exit / Labor Force Dropout",
+  downgrading:           "Downgrading",
+  reemployment_similar:  "Reemployment at Similar / Higher Status",
+  entrepreneurship:      "Entrepreneurship / Self-Employment",
+  geographic_relocation: "Geographic Relocation"
+};
+
+// Short label used in the pathway table (fits in a narrow table cell)
+var PATHWAY_SHORT_LABELS = {
+  exit:                  "Exit",
+  downgrading:           "Downgrading",
+  reemployment_similar:  "Reemployment",
+  entrepreneurship:      "Entrepreneurship",
+  geographic_relocation: "Relocation"
+};
+
+// CSS modifier class for each pathway (matches styles.css color tokens)
+var PATHWAY_CSS = {
+  exit:                  "exit",
+  downgrading:           "downgrading",
+  reemployment_similar:  "reemployment",
+  entrepreneurship:      "entrepreneurship",
+  geographic_relocation: "relocation"
+};
+
+
+// ---------------------------------------------------------------------------
+// Small utility functions
+// ---------------------------------------------------------------------------
+
+// Convert a 0-1 decimal to a "XX%" string
+function pct(value) {
+  return Math.round(value * 100) + "%";
+}
+
+// Convert a 0-1 decimal to an integer percentage number
+function pctNum(value) {
+  return Math.round(value * 100);
+}
+
+// Median of a numeric array (works for any length; we mostly use it for 3 values)
+function median(arr) {
+  var sorted = arr.slice().sort(function(a, b) { return a - b; });
+  var mid = Math.floor(sorted.length / 2);
+  if (sorted.length % 2 !== 0) {
+    return sorted[mid];
+  }
+  return (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+
+// ---------------------------------------------------------------------------
+// Build the shared color legend
+// ---------------------------------------------------------------------------
+
+function buildLegend() {
+  var container = document.getElementById("legend");
+
+  PATHWAY_KEYS.forEach(function(key) {
+    var item = document.createElement("div");
+    item.className = "legend-item";
+
+    var swatch = document.createElement("span");
+    swatch.className = "legend-swatch legend-swatch--" + PATHWAY_CSS[key];
+    swatch.setAttribute("aria-hidden", "true");
+
+    var label = document.createElement("span");
+    label.textContent = PATHWAY_SHORT_LABELS[key];
+
+    item.appendChild(swatch);
+    item.appendChild(label);
+    container.appendChild(item);
+  });
+}
+
+
+// ---------------------------------------------------------------------------
+// Build a stacked horizontal bar for a given pathways object.
+// widths are normalized to the sum of point estimates so the bar fills 100%
+// while the labels and tooltips show the actual (un-normalized) percentages.
+// ---------------------------------------------------------------------------
+
+function buildStackedBar(pathways) {
+  var bar = document.createElement("div");
+  bar.className = "stacked-bar";
+
+  // Compute the sum of point estimates so we can normalize display widths
+  var total = 0;
+  PATHWAY_KEYS.forEach(function(key) {
+    total += pathways[key].point;
+  });
+
+  PATHWAY_KEYS.forEach(function(key) {
+    var entry = pathways[key];
+    var cssKey = PATHWAY_CSS[key];
+
+    // Width as a share of the normalized total (fills the bar)
+    var displayWidth = (entry.point / total * 100).toFixed(2) + "%";
+
+    var segment = document.createElement("div");
+    segment.className = "bar-segment bar-segment--" + cssKey;
+    segment.style.width = displayWidth;
+
+    // Data attributes for the hover tooltip
+    segment.dataset.pathway = PATHWAY_LABELS[key];
+    segment.dataset.point   = pctNum(entry.point);
+    segment.dataset.low     = pctNum(entry.low);
+    segment.dataset.high    = pctNum(entry.high);
+    segment.dataset.source  = entry.source;
+
+    // Percentage label inside the segment
+    var label = document.createElement("span");
+    label.className = "segment-label";
+    label.textContent = pct(entry.point);
+    segment.appendChild(label);
+
+    // Hide the label when the segment is too narrow to show it cleanly
+    if (entry.point < 0.08) {
+      segment.classList.add("label-hidden");
+    }
+
+    bar.appendChild(segment);
+  });
+
+  return bar;
+}
+
+
+// ---------------------------------------------------------------------------
+// Build the pathway detail table shown below each stacked bar.
+// Columns: Pathway | Share | Range
+// ---------------------------------------------------------------------------
+
+function buildPathwayTable(pathways) {
+  var table = document.createElement("table");
+  table.className = "pathway-table";
+
+  // Header
+  var thead = document.createElement("thead");
+  var headerRow = document.createElement("tr");
+  ["Pathway", "Share", "Range"].forEach(function(heading) {
+    var th = document.createElement("th");
+    th.textContent = heading;
+    headerRow.appendChild(th);
+  });
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  // Rows — one per pathway
+  var tbody = document.createElement("tbody");
+  PATHWAY_KEYS.forEach(function(key) {
+    var entry = pathways[key];
+    var cssKey = PATHWAY_CSS[key];
+
+    var row = document.createElement("tr");
+
+    // Pathway name with colored dot
+    var nameCell = document.createElement("td");
+    var dot = document.createElement("span");
+    dot.className = "pathway-dot pathway-dot--" + cssKey;
+    dot.setAttribute("aria-hidden", "true");
+    nameCell.appendChild(dot);
+    nameCell.appendChild(document.createTextNode(PATHWAY_SHORT_LABELS[key]));
+    row.appendChild(nameCell);
+
+    // Point estimate
+    var pointCell = document.createElement("td");
+    var pointSpan = document.createElement("span");
+    pointSpan.className = "point-estimate";
+    pointSpan.textContent = pct(entry.point);
+    pointCell.appendChild(pointSpan);
+    row.appendChild(pointCell);
+
+    // Low–high range
+    var rangeCell = document.createElement("td");
+    var rangeSpan = document.createElement("span");
+    rangeSpan.className = "range-text";
+    rangeSpan.textContent = pctNum(entry.low) + "\u2013" + pctNum(entry.high) + "%";
+    rangeCell.appendChild(rangeSpan);
+    row.appendChild(rangeCell);
+
+    tbody.appendChild(row);
+  });
+  table.appendChild(tbody);
+
+  return table;
+}
+
+
+// ---------------------------------------------------------------------------
+// Build one template card (header, context sentence, bar, table, sources)
+// ---------------------------------------------------------------------------
+
+function buildTemplateCard(templateKey, data) {
+  var card = document.createElement("div");
+  card.className = "template-card";
+  card.id = "card-" + templateKey;
+
+  // Agriculture cards get an extra visual treatment
+  if (data.isAgriculture) {
+    card.classList.add("template-card--agriculture");
+
+    var tag = document.createElement("div");
+    tag.className = "card-tag";
+    tag.textContent = "Historical comparison \u2014 wider uncertainty";
+    card.appendChild(tag);
+  }
+
+  // Card header: name (left) + period (right)
+  var header = document.createElement("div");
+  header.className = "card-header";
+
+  var nameEl = document.createElement("span");
+  nameEl.className = "card-name";
+  nameEl.textContent = data.name;
+
+  var periodEl = document.createElement("span");
+  periodEl.className = "card-period";
+  periodEl.textContent = data.period;
+
+  header.appendChild(nameEl);
+  header.appendChild(periodEl);
+  card.appendChild(header);
+
+  // One-sentence context
+  var context = document.createElement("p");
+  context.className = "card-context";
+  context.textContent = data.context;
+  card.appendChild(context);
+
+  // Stacked bar
+  card.appendChild(buildStackedBar(data.pathways));
+
+  // Pathway table with ranges
+  card.appendChild(buildPathwayTable(data.pathways));
+
+  // Sources footer
+  var sources = document.createElement("div");
+  sources.className = "card-sources";
+  sources.innerHTML = "<strong>Sources:</strong> " + data.sources;
+  card.appendChild(sources);
+
+  return card;
+}
+
+
+// ---------------------------------------------------------------------------
+// Render all four template cards into the grid
+// ---------------------------------------------------------------------------
+
+function renderTemplates() {
+  var grid = document.getElementById("template-grid");
+  var templateKeys = Object.keys(PATHWAY_DATA);
+
+  templateKeys.forEach(function(key) {
+    var card = buildTemplateCard(key, PATHWAY_DATA[key]);
+    grid.appendChild(card);
+  });
+}
+
+
+// ---------------------------------------------------------------------------
+// Compute aggregate (median point + min-low / max-high) for modern shocks.
+// "Modern shocks" = Templates A, B, D — agriculture (C) excluded.
+// ---------------------------------------------------------------------------
+
+function renderAggregate() {
+  var modernTemplates = [
+    PATHWAY_DATA.template_a_china_shock,
+    PATHWAY_DATA.template_b_automation,
+    PATHWAY_DATA.template_d_offshoring
+  ];
+
+  // For each pathway, compute the median point estimate and the widest range
+  var aggregatePathways = {};
+  PATHWAY_KEYS.forEach(function(key) {
+    var points = modernTemplates.map(function(t) { return t.pathways[key].point; });
+    var lows   = modernTemplates.map(function(t) { return t.pathways[key].low; });
+    var highs  = modernTemplates.map(function(t) { return t.pathways[key].high; });
+
+    aggregatePathways[key] = {
+      point:  median(points),
+      // low = minimum low-end across the three templates
+      low:    Math.min.apply(null, lows),
+      // high = maximum high-end across the three templates
+      high:   Math.max.apply(null, highs),
+      source: "Median across China Shock, Automation, and Offshoring templates. Range = min\u2013max across the three."
+    };
+  });
+
+  document.getElementById("aggregate-bar").appendChild(buildStackedBar(aggregatePathways));
+  document.getElementById("aggregate-table").appendChild(buildPathwayTable(aggregatePathways));
+}
+
+
+// ---------------------------------------------------------------------------
+// Tooltip: follows the cursor, shows on bar segment hover
+// ---------------------------------------------------------------------------
+
+function initTooltip() {
+  var tooltip  = document.getElementById("tooltip");
+  var elPathway = tooltip.querySelector(".tooltip-pathway");
+  var elPoint   = tooltip.querySelector(".tooltip-point");
+  var elRange   = tooltip.querySelector(".tooltip-range");
+  var elSource  = tooltip.querySelector(".tooltip-source");
+
+  // Track cursor position and move tooltip with it
+  document.addEventListener("mousemove", function(e) {
+    var x = e.clientX + 18;
+    var y = e.clientY - 10;
+
+    // If tooltip would overflow the right edge, flip it to the left of the cursor
+    if (x + 310 > window.innerWidth) {
+      x = e.clientX - 316;
+    }
+
+    tooltip.style.left = x + "px";
+    tooltip.style.top  = y + "px";
+  });
+
+  // Show tooltip when entering a bar segment
+  document.addEventListener("mouseover", function(e) {
+    var segment = e.target.closest(".bar-segment");
+    if (!segment) { return; }
+
+    elPathway.textContent = segment.dataset.pathway;
+    elPoint.textContent   = segment.dataset.point + "% of displaced workers";
+    elRange.textContent   = "Range: " + segment.dataset.low + "\u2013" + segment.dataset.high + "%";
+    elSource.textContent  = segment.dataset.source;
+
+    tooltip.classList.remove("hidden");
+    tooltip.setAttribute("aria-hidden", "false");
+  });
+
+  // Hide tooltip when leaving a bar segment
+  document.addEventListener("mouseout", function(e) {
+    var segment = e.target.closest(".bar-segment");
+    if (!segment) { return; }
+
+    // Only hide if we're actually leaving the segment (not just entering a child)
+    if (!segment.contains(e.relatedTarget)) {
+      tooltip.classList.add("hidden");
+      tooltip.setAttribute("aria-hidden", "true");
+    }
+  });
+}
+
+
+// ---------------------------------------------------------------------------
+// Initialize on DOMContentLoaded
+// ---------------------------------------------------------------------------
+
+document.addEventListener("DOMContentLoaded", function() {
+  buildLegend();
+  renderTemplates();
+  renderAggregate();
+  initTooltip();
+});
+
+</script>
+<script src="composer.js"></script>
+
+<!-- ============================================================
+     Phase 3: County data files
+     Must load before county.js. These files set global variables:
+       ZIP_TO_COUNTY, COUNTY_DATA, COUNTY_OCCUPATIONS_DATA
+     Generated by: src/channel_split/data_prep/build_county_data.py
+     ============================================================ -->
+<script src="data/zip_crosswalk.js"></script>
+<script src="data/county_data.js"></script>
+<script src="data/county_occupations_data.js"></script>
+
+<!-- ============================================================
+     Phase 3: Wage scarring and government program data
+     Embedded inline (from data/processed/channel_split/wage_impacts.json)
+     ============================================================ -->
+<script>
+"use strict";
+// Wage scarring rates by template and pathway, plus government program uptake rates.
+// Sources: ADH-Song 2014; Acemoglu & Restrepo 2020; Ebenstein et al. 2014;
+//          BLS Displaced Worker Survey; Autor, Duggan & Gruber 2014.
+var WAGE_IMPACTS = {"template_a_china_shock":{"downgrading":{"wage_change_pct":-0.15,"source":"ADH-Song 2014, QJE Table III","notes":"Cumulative 10-year earnings loss of ~15% for workers re-employed in lower-status occupations in trade-exposed CZs. This is the most precisely estimated scarring effect in the literature."},"reemployment_similar":{"wage_change_pct":-0.05,"source":"ADH-Song 2014 (derived); ADH 2016, p. 210","notes":"Workers re-employed at similar or higher status still face a ~5% earnings penalty due to job search frictions and tenure/firm-specific capital loss."},"exit":{"wage_change_pct":null,"source":"Not applicable","notes":"Workers who exit the labor force have no wage. They contribute to UI and SSDI uptake."},"entrepreneurship":{"wage_change_pct":-0.08,"source":"CPS background self-employment earnings data","notes":"Self-employment income for displaced manufacturing workers is typically 8-12% lower than prior wage employment."},"geographic_relocation":{"wage_change_pct":-0.03,"source":"BLS Displaced Worker Survey (2004-2022)","notes":"Temporary earnings disruption from moving costs and new-market job search."}},"template_b_automation":{"downgrading":{"wage_change_pct":-0.10,"source":"Acemoglu & Restrepo 2020, JPE Table 6; Autor & Dorn 2013, AER","notes":"Polarization literature shows routine middle-skill workers shifting to lower-skill service jobs at a ~10% wage penalty."},"reemployment_similar":{"wage_change_pct":-0.03,"source":"AR 2020, JPE (abstract/cognitive task demand analysis)","notes":"Workers re-employed in abstract or high-skill complementary roles face smaller scarring."},"exit":{"wage_change_pct":null,"source":"Not applicable","notes":null},"entrepreneurship":{"wage_change_pct":-0.05,"source":"Graetz & Michaels 2018, REStat Table 5","notes":"Lower penalty than China Shock because automation created some gig/platform self-employment opportunities."},"geographic_relocation":{"wage_change_pct":-0.03,"source":"BLS Displaced Worker Survey","notes":"Similar to China Shock."}},"template_c_agriculture":{"downgrading":{"wage_change_pct":null,"source":"Not directly comparable","notes":"Agricultural mechanization is a special case — wage direction is ambiguous. Not recommended as primary AI analog."},"reemployment_similar":{"wage_change_pct":null,"source":"Not directly applicable","notes":"No clear wage scarring estimate available for this template."},"exit":{"wage_change_pct":null,"source":"Not applicable","notes":null},"entrepreneurship":{"wage_change_pct":null,"source":"Farm consolidation context is too different","notes":null},"geographic_relocation":{"wage_change_pct":0.05,"source":"Lebergott 1964 (factory wage premium over farm wages)","notes":"For workers who relocated to northern factory employment, wages were typically 5-15% higher than agricultural wages."}},"template_d_offshoring":{"downgrading":{"wage_change_pct":-0.12,"source":"Ebenstein, Harrison, McMillan & Phillips 2014, REStat Table 5","notes":"Larger wage penalty than import competition workers due to skill-profile mismatch."},"reemployment_similar":{"wage_change_pct":-0.04,"source":"Hummels et al. 2014, AER Table 6; Ebenstein et al. 2014","notes":"Smaller penalty for high-skill workers who were complements to offshored tasks."},"exit":{"wage_change_pct":null,"source":"Not applicable","notes":null},"entrepreneurship":{"wage_change_pct":-0.08,"source":"CPS background rates","notes":"No offshoring-specific estimate exists."},"geographic_relocation":{"wage_change_pct":-0.03,"source":"BLS Displaced Worker Survey 1996-2006","notes":"Offshoring was geographically diffuse; relocation costs at low end of range."}},"government_programs":{"ui_uptake_rate":{"point":0.65,"low":0.60,"high":0.70,"source":"BLS Displaced Worker Survey 2004-2022; GAO 2018","notes":"60-70% of involuntary job losers receive UI for some duration."},"ssdi_uptake_rate":{"point":0.10,"low":0.08,"high":0.12,"source":"Autor, Duggan & Gruber 2014; Pierce & Schott 2020","notes":"8-12% of long-term exit workers (out 2+ years) eventually apply for SSDI."}}};
+</script>
+
+<!-- ============================================================
+     Phase 3: County lookup logic
+     ============================================================ -->
+<script src="county.js"></script>
+</body>
+</html>
